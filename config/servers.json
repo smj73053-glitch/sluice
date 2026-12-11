@@ -1,0 +1,11 @@
+{
+  "servers": [
+    { "name": "web", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "web"] },
+    { "name": "files", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "files"] },
+    { "name": "mail", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "mail"] },
+    { "name": "net", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "net"] },
+    { "name": "db", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "db"] },
+    { "name": "shell", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "shell"] },
+    { "name": "calendar", "command": "node", "args": ["src/demo/mcp-server.js", "--server", "calendar"] }
+  ]
+}

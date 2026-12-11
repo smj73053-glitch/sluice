@@ -1,0 +1,18 @@
+{
+  "name": "sluice",
+  "version": "1.0.0",
+  "description": "Provenance-aware capability firewall for agent tool calls (MCP). Zero runtime dependencies.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20.11" },
+  "bin": { "sluice": "./src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve --demo",
+    "serve": "node src/cli.js serve",
+    "mcp": "node src/cli.js mcp",
+    "lab": "node src/cli.js lab",
+    "test": "node --test test/*.test.js",
+    "bench": "node scripts/bench.js",
+    "smoke": "node scripts/smoke.js"
+  }
+}

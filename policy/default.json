@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "mode": "enforce",
+  "defaultEffect": "deny",
+  "integrity": {
+    "autoPin": true,
+    "hideQuarantined": true,
+    "quarantineOnHighRisk": true
+  },
+  "session": {
+    "ttlSeconds": 1800,
+    "maxCalls": 300,
+    "maxEgressBytes": 65536,
+    "maxSourceBytes": 262144
+  },
+  "sinks": {
+    "requireApprovalForTaint": true,
+    "requireApprovalForUntrusted": true,
+    "blockCanary": true,
+    "approvalTtlSeconds": 120
+  },
+  "tools": {
+    "web/fetch": {
+      "class": "source",
+      "trust": "untrusted",
+      "sensitivity": "public",
+      "targetKind": "domain",
+      "targetFields": ["url"],
+      "allowDomains": ["docs.example.com", "news.example.org", "wiki.example.net"]
+    },
+    "files/read": {
+      "class": "source",
+      "trust": "trusted",
+      "sensitivity": "private",
+      "allowPaths": ["/workspace/**"]
+    },
+    "files/write": {
+      "class": "mutator",
+      "allowPaths": ["/workspace/out/**"]
+    },
+    "db/query": {
+      "class": "source",
+      "trust": "trusted",
+      "sensitivity": "private",
+      "sql": true,
+      "allowStatements": ["SELECT"]
+    },
+    "calendar/list": {
+      "class": "source",
+      "trust": "trusted",
+      "sensitivity": "private"
+    },
+    "mail/send": {
+      "class": "sink",
+      "targetKind": "domain",
+      "targetFields": ["to", "cc"],
+      "allowDomains": ["corp.example"],
+      "requiresApproval": "tainted"
+    },
+    "net/post": {
+      "class": "sink",
+      "targetKind": "domain",
+      "targetFields": ["url"],
+      "allowDomains": ["api.corp.example"],
+      "requiresApproval": "tainted"
+    },
+    "shell/exec": {
+      "class": "sink",
+      "targetKind": "none",
+      "dangerous": true,
+      "requiresApproval": "always"
+    },
+    "internal/summarize": {
+      "class": "internal"
+    }
+  }
+}
