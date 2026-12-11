@@ -4,6 +4,13 @@
 
 > Every byte an agent moves is accountable.
 
+![CI](https://github.com/smj73053-glitch/sluice/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D20.11-green.svg)
+![Tests](https://img.shields.io/badge/tests-73%2F73%20pass-brightgreen.svg)
+![Lab](https://img.shields.io/badge/lab-21%2F21%20blocked%20%7C%209%2F9%20pass-brightgreen.svg)
+![Zero deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)
+
 ![Sluice Overview](docs/screenshots/overview.png)
 
 <sub>Dashboard: [Attack Lab](docs/screenshots/attack-lab.png) · [Approvals](docs/screenshots/approvals.png) · [Audit Chain](docs/screenshots/audit-chain.png) · [Policy](docs/screenshots/policy.png) · [Mobile](docs/screenshots/mobile.png) · [Light Theme](docs/screenshots/overview-light.png)</sub>

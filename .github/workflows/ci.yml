@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run adversarial lab
+        run: node src/cli.js lab
+
+      - name: Verify audit chain
+        run: node src/cli.js verify --data-dir data/lab
+
+      - name: Run benchmarks
+        run: node scripts/bench.js --json > bench-results.json
+
+      - name: Run smoke test
+        run: node scripts/smoke.js
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-results-${{ matrix.node }}
+          path: bench-results.json
+
+  lint:
+    name: Lint (syntax check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check all JS syntax
+        run: |
+          find . -name "*.js" -not -path "./node_modules/*" -not -path "./data/*" | while read f; do
+            node --check "$f" || exit 1
+          done
+        shell: bash
+
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for secrets in repo
+        run: |
+          # GitHub secret scanning already runs, but double-check
+          if git log --all -p --full-history | grep -Ei "(api_key|secret|password|token).*[:=].*[a-zA-Z0-9]{20}"; then
+            echo "Potential secrets found in history"
+            exit 1
+          fi
+        shell: bash
+
+  docs:
+    name: Validate docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required docs exist
+        run: |
+          for f in README.md SECURITY.md DEPLOYMENT.md ROADMAP.md docs/RESEARCH.md docs/ARCHITECTURE.md docs/TEST-REPORT.md; do
+            [ -f "$f" ] || { echo "Missing $f"; exit 1; }
+          done
+        shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
